@@ -1,0 +1,9 @@
+services:
+  web:
+    build: .
+    image: publicstack-web:latest
+    container_name: publicstack-web
+    restart: unless-stopped
+    ports:
+      # host-port:container-port — change 8080 to 80 if port 80 is free on the NAS
+      - "8080:80"

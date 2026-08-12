@@ -46,7 +46,29 @@ npm run preview # serve the production build locally
 
 ## Deploy
 
+### Any static host (Vercel / Netlify / Cloudflare Pages)
+
 `npm run build`, then point any static host at `dist/`. No environment variables or server required.
+
+### Own server / NAS via Docker
+
+The repo includes a production-ready Docker setup (multi-stage build → Nginx):
+
+```bash
+# on the NAS (or any machine with Docker)
+docker compose up -d --build
+# site is now at http://<nas-ip>:8080
+```
+
+- `Dockerfile` — builds `dist/` with Node 22, serves with Nginx (gzip, long-cache hashed assets, security headers)
+- `docker-compose.yml` — host port `8080` → container `80` (change if needed)
+- `nginx.conf` — compression, caching, SPA fallback, security headers
+
+To update: pull new code on the NAS and re-run `docker compose up -d --build`.
+
+### Domain (publicstack.in)
+
+DNS is managed on Cloudflare. Recommended: run a **Cloudflare Tunnel** (`cloudflared` container) on the NAS so `publicstack.in` reaches the container without opening any router ports, with automatic HTTPS. Alternative: port-forward host port (e.g. 80/443) on the router and point the Cloudflare record at your public IP.
 
 ## Real links
 
