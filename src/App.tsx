@@ -4,8 +4,15 @@ import Services from './components/Services'
 import VelocityEngine from './components/VelocityEngine'
 import TechStack from './components/TechStack'
 import Work from './components/Work'
+import CaseStudies from './components/CaseStudies'
+import Testimonials from './components/Testimonials'
+import Pricing from './components/Pricing'
+import Faq from './components/Faq'
+import Blog from './components/Blog'
 import Contact from './components/Contact'
+import Privacy from './components/Privacy'
 import Footer from './components/Footer'
+import WhatsAppButton from './components/WhatsAppButton'
 
 /** Fixed ambient backdrop: warm blueprint grid, gold glows, film grain. */
 function Background() {
@@ -32,9 +39,16 @@ export default function App() {
         <VelocityEngine />
         <TechStack />
         <Work />
+        <CaseStudies />
+        <Testimonials />
+        <Pricing />
+        <Faq />
+        <Blog />
         <Contact />
+        <Privacy />
       </main>
       <Footer />
+      <WhatsAppButton />
     </div>
   )
 }

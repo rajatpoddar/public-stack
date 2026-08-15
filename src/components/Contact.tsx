@@ -1,5 +1,5 @@
 import { useState, type ChangeEvent, type FormEvent, type ReactNode } from 'react'
-import { CheckCircle2, ChevronDown, Clock, Mail, Send } from 'lucide-react'
+import { CheckCircle2, ChevronDown, Clock, Loader2, Mail, Send } from 'lucide-react'
 import Reveal from './Reveal'
 import Eyebrow from './Eyebrow'
 
@@ -22,17 +22,57 @@ function Field({ label, children }: { label: string; children: ReactNode }) {
   )
 }
 
+const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit'
+const ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY
+
 export default function Contact() {
   const [submitted, setSubmitted] = useState(false)
-  const [brief, setBrief] = useState({ name: '', email: '', message: '', budget: '' })
+  const [sending, setSending] = useState(false)
+  const [error, setError] = useState('')
+  const [brief, setBrief] = useState({ name: '', email: '', phone: '', message: '', budget: '' })
 
   const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     setBrief((b) => ({ ...b, [e.target.name]: e.target.value }))
   }
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault()
-    setSubmitted(true)
+
+    if (!ACCESS_KEY) {
+      setError('Form is not configured yet — please email us directly at hello@publicstack.in.')
+      return
+    }
+
+    setSending(true)
+    setError('')
+
+    try {
+      const formData = new FormData()
+      formData.append('access_key', ACCESS_KEY)
+      formData.append('name', brief.name)
+      formData.append('email', brief.email)
+      formData.append('phone', brief.phone)
+      formData.append('budget', brief.budget)
+      formData.append('message', brief.message)
+      formData.append('subject', `New project brief from ${brief.name} — ${brief.email}`)
+      formData.append('from_name', 'PublicStack Website')
+      formData.append('replyto', brief.email)
+
+      const res = await fetch(WEB3FORMS_ENDPOINT, { method: 'POST', body: formData })
+      const data = await res.json()
+      if (!res.ok || !data.success) {
+        throw new Error(data.message || 'Failed to send brief.')
+      }
+      setSubmitted(true)
+    } catch (err) {
+      setError(
+        err instanceof Error && err.message !== 'Failed to fetch'
+          ? err.message
+          : 'Something went wrong sending the brief — please email hello@publicstack.in instead.',
+      )
+    } finally {
+      setSending(false)
+    }
   }
 
   return (
@@ -52,7 +92,7 @@ export default function Contact() {
             <div className="relative grid gap-12 lg:grid-cols-2 lg:gap-16">
               {/* Left — pitch + next steps */}
               <div>
-                <Eyebrow index="05" label="Start a project" />
+                <Eyebrow index="10" label="Start a project" />
                 <h2 className="mt-5 text-3xl font-semibold tracking-[-0.02em] text-cream sm:text-4xl">
                   Tell us what you're{' '}
                   <em className="font-serif font-normal italic text-gold-300">building.</em>
@@ -97,7 +137,7 @@ export default function Contact() {
                       type="button"
                       onClick={() => {
                         setSubmitted(false)
-                        setBrief({ name: '', email: '', message: '', budget: '' })
+                        setBrief({ name: '', email: '', phone: '', message: '', budget: '' })
                       }}
                       className="mt-6 inline-flex items-center gap-2 rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-xs font-medium text-gray-300 transition-all hover:border-gold-500/30 hover:text-gold-300 active:scale-95"
                     >
@@ -131,6 +171,17 @@ export default function Contact() {
                       </Field>
                     </div>
 
+                    <Field label="Phone / WhatsApp">
+                      <input
+                        name="phone"
+                        type="tel"
+                        value={brief.phone}
+                        onChange={handleChange}
+                        placeholder="+91 98765 43210"
+                        className={inputCls}
+                      />
+                    </Field>
+
                     <Field label="What are you building?">
                       <textarea
                         name="message"
@@ -155,10 +206,10 @@ export default function Contact() {
                           <option value="" disabled>
                             Select a range
                           </option>
-                          <option value="under-5k">Under $5k</option>
-                          <option value="5k-15k">$5k – $15k</option>
-                          <option value="15k-50k">$15k – $50k</option>
-                          <option value="50k-plus">$50k+</option>
+                          <option value="under-50k">Under ₹50,000</option>
+                          <option value="50k-2l">₹50,000 – ₹2,00,000</option>
+                          <option value="2l-5l">₹2,00,000 – ₹5,00,000</option>
+                          <option value="5l-plus">₹5,00,000+</option>
                           <option value="unsure">Not sure yet</option>
                         </select>
                         <ChevronDown
@@ -168,12 +219,28 @@ export default function Contact() {
                       </div>
                     </Field>
 
+                    {error && (
+                      <p className="rounded-lg border border-red-500/25 bg-red-500/[0.06] px-4 py-2.5 text-xs leading-relaxed text-red-300">
+                        {error}
+                      </p>
+                    )}
+
                     <button
                       type="submit"
-                      className="group inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gold-500 px-6 py-3.5 text-sm font-semibold text-ink-950 shadow-lg shadow-gold-500/25 transition-all duration-200 hover:bg-gold-400 hover:shadow-xl hover:shadow-gold-500/40 active:scale-[0.98]"
+                      disabled={sending}
+                      className="group inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gold-500 px-6 py-3.5 text-sm font-semibold text-ink-950 shadow-lg shadow-gold-500/25 transition-all duration-200 hover:bg-gold-400 hover:shadow-xl hover:shadow-gold-500/40 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
                     >
-                      Send project brief
-                      <Send size={15} className="transition-transform duration-200 group-hover:translate-x-0.5" />
+                      {sending ? (
+                        <>
+                          <Loader2 size={15} className="animate-spin" />
+                          Sending brief…
+                        </>
+                      ) : (
+                        <>
+                          Send project brief
+                          <Send size={15} className="transition-transform duration-200 group-hover:translate-x-0.5" />
+                        </>
+                      )}
                     </button>
 
                     <p className="flex items-center justify-center gap-1.5 text-center text-xs text-gray-500">

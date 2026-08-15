@@ -7,6 +7,8 @@ const links = [
   { label: 'Velocity', href: '#velocity' },
   { label: 'Stack', href: '#stack' },
   { label: 'Work', href: '#work' },
+  { label: 'Case Studies', href: '#case-studies' },
+  { label: 'Blog', href: '#blog' },
   { label: 'Contact', href: '#contact' },
 ]
 

@@ -188,9 +188,9 @@ export default function Services() {
             <ServiceCard
               icon={Globe}
               index="[03]"
-              title="High-Speed Web & Cloud Applications"
-              desc="Blazing-fast web apps and cloud backends with sub-second loads, automated deploys, and infrastructure you can reason about."
-              tags={['edge CDN', 'APIs', 'deploys']}
+              title="Web, Mobile & Cloud Applications"
+              desc="Blazing-fast web and mobile apps with sub-second loads, automated deploys, and infrastructure you can reason about — Android/iOS or PWA, as the product needs."
+              tags={['mobile', 'PWA', 'edge CDN']}
               glow="bg-gold-300/[0.14]"
               span="h-full"
               visual={<Latency />}

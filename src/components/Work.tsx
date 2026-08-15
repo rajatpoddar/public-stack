@@ -11,6 +11,15 @@ const projects = [
     desc: 'Desktop automation for the NREGA portal — eliminates manual data entry, processing, and verification. Saves hours and cuts human error.',
   },
   {
+    name: 'VBGRAMG Training',
+    repo: 'vbgramg-training',
+    lang: 'TypeScript · Next.js',
+    color: '#3178c6',
+    desc: 'Official online examination portal for the Viksit Bharat – G RAM G training programme, built for DRDA Deoghar (Govt. of Jharkhand) — timed MCQ exams, anti-cheat, and a full admin dashboard.',
+    href: 'https://deo.publicstack.in',
+    live: 'deo.publicstack.in',
+  },
+  {
     name: 'botflix',
     repo: 'botflix',
     lang: 'JavaScript',
@@ -66,17 +75,22 @@ export default function Work() {
 
         <div className="mt-12 grid gap-4 sm:gap-5 md:grid-cols-2">
           {projects.map((project, i) => (
-            <Reveal key={project.repo} delay={i * 90}>
-              <a
-                href={`https://github.com/rajatpoddar/${project.repo}`}
-                target="_blank"
-                rel="noreferrer"
+            <Reveal key={project.repo} delay={i * 90}>                <a
+                  href={project.href ?? `https://github.com/rajatpoddar/${project.repo}`}
+                  target="_blank"
+                  rel="noreferrer"
                 className="group flex h-full flex-col rounded-2xl border border-white/[0.07] bg-white/[0.02] p-6 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.04)] transition-all duration-300 hover:-translate-y-1 hover:border-gold-500/25 hover:bg-white/[0.03] hover:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.05),0_24px_60px_rgba(0,0,0,0.5)] sm:p-7"
               >
                 <div className="flex items-center justify-between">
                   <span className="flex items-center gap-2.5 font-mono text-sm font-medium text-cream">
                     <FolderGit2 size={16} className="text-gold-400" />
                     {project.name}
+                    {project.live && (
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/[0.08] px-2 py-0.5 font-mono text-[9px] uppercase tracking-wider text-emerald-400">
+                        <span className="h-1 w-1 rounded-full bg-emerald-400 animate-pulse-dot" />
+                        Live
+                      </span>
+                    )}
                   </span>
                   <ArrowUpRight
                     size={15}
@@ -93,7 +107,7 @@ export default function Work() {
                     {project.lang}
                   </span>
                   <span className="font-mono text-[10px] text-gray-600 transition-colors group-hover:text-gold-500/70">
-                    rajatpoddar/{project.repo}
+                    {project.live ? project.live : `rajatpoddar/${project.repo}`}
                   </span>
                 </div>
               </a>

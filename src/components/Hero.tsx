@@ -35,6 +35,10 @@ export default function Hero() {
               backend automation pipelines — architected to enterprise standards, delivered with clean code,
               in days not months.
             </p>
+            <p className="mt-4 font-mono text-xs text-gray-500">
+              <span className="text-gold-400">Specialist in:</span> government portal automation · NREGA
+              software · exam &amp; training platforms · Indian SMB business tools
+            </p>
           </Reveal>
 
           <Reveal delay={300}>
