@@ -5,5 +5,6 @@ services:
     container_name: publicstack-web
     restart: unless-stopped
     ports:
-      # host-port:container-port — change 8080 to 80 if port 80 is free on the NAS
-      - "8080:80"
+      # host-port:container-port — default 8080; pick a free port at deploy time:
+      #   PUBLICSTACK_PORT=8082 docker compose up -d --build
+      - "${PUBLICSTACK_PORT:-8080}:80"
