@@ -6,6 +6,7 @@ import TechStack from './components/TechStack'
 import Work from './components/Work'
 import CaseStudies from './components/CaseStudies'
 import Testimonials from './components/Testimonials'
+import Process from './components/Process'
 import Pricing from './components/Pricing'
 import Faq from './components/Faq'
 import Blog from './components/Blog'
@@ -31,7 +32,10 @@ export default function App() {
   return (
     <div className="relative min-h-screen overflow-x-clip bg-ink-950 font-sans text-gray-400">
       <Background />
-      <div aria-hidden className="grain pointer-events-none fixed inset-0 z-[60] opacity-[0.06] mix-blend-soft-light" />
+      <div
+        aria-hidden
+        className="grain pointer-events-none fixed inset-0 z-[60] opacity-[0.06] mix-blend-soft-light"
+      />
       <Navbar />
       <main className="relative z-10">
         <Hero />
@@ -41,6 +45,7 @@ export default function App() {
         <Work />
         <CaseStudies />
         <Testimonials />
+        <Process />
         <Pricing />
         <Faq />
         <Blog />

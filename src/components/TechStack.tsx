@@ -55,7 +55,8 @@ export default function TechStack() {
               </h2>
             </div>
             <p className="max-w-sm text-sm leading-relaxed text-gray-400">
-              The exact toolbelt we reach for by default — chosen to stay fast, secure, and easy to maintain.
+              The exact toolbelt we reach for by default — chosen to stay fast, secure, and easy to
+              maintain.
             </p>
           </div>
         </Reveal>
@@ -89,7 +90,9 @@ export default function TechStack() {
             <Reveal key={profile.tag} delay={i * 100}>
               <div className="group h-full rounded-2xl border border-white/[0.07] bg-white/[0.02] p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-gold-500/20 hover:bg-white/[0.03]">
                 <p className="font-mono text-[11px] text-gold-400">{profile.tag}</p>
-                <p className="mt-3 font-mono text-[13px] leading-relaxed text-gray-300">{profile.items}</p>
+                <p className="mt-3 font-mono text-[13px] leading-relaxed text-gray-300">
+                  {profile.items}
+                </p>
               </div>
             </Reveal>
           ))}

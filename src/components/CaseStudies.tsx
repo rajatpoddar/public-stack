@@ -66,8 +66,8 @@ export default function CaseStudies() {
               <em className="font-serif font-normal italic text-gold-300">Shipped solutions.</em>
             </h2>
             <p className="mt-4 text-base leading-relaxed text-gray-400">
-              Not mockups — live systems running in production today. Here's how two of them went from
-              problem to deployed.
+              Not mockups — live systems running in production today. Here's how two of them went
+              from problem to deployed.
             </p>
           </div>
         </Reveal>
@@ -78,7 +78,9 @@ export default function CaseStudies() {
               <article className="group flex h-full flex-col rounded-2xl border border-white/[0.07] bg-white/[0.02] p-6 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.04)] transition-all duration-300 hover:-translate-y-1 hover:border-gold-500/25 hover:bg-white/[0.03] hover:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.05),0_24px_60px_rgba(0,0,0,0.5)] sm:p-7">
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center gap-2.5">
-                    <span className={`inline-flex items-center rounded-full border px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider ${cs.tagColor}`}>
+                    <span
+                      className={`inline-flex items-center rounded-full border px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider ${cs.tagColor}`}
+                    >
                       {cs.tag}
                     </span>
                     <span className="font-mono text-[10px] text-gray-600">{cs.client}</span>
@@ -95,21 +97,27 @@ export default function CaseStudies() {
                   <div className="flex gap-3">
                     <Hammer size={15} className="mt-0.5 shrink-0 text-red-400/80" />
                     <p className="text-sm leading-relaxed text-gray-400">
-                      <span className="font-mono text-[10px] uppercase tracking-wider text-red-400/70">Problem — </span>
+                      <span className="font-mono text-[10px] uppercase tracking-wider text-red-400/70">
+                        Problem —{' '}
+                      </span>
                       {cs.problem}
                     </p>
                   </div>
                   <div className="flex gap-3">
                     <CheckCircle2 size={15} className="mt-0.5 shrink-0 text-gold-400" />
                     <p className="text-sm leading-relaxed text-gray-400">
-                      <span className="font-mono text-[10px] uppercase tracking-wider text-gold-400/80">Solution — </span>
+                      <span className="font-mono text-[10px] uppercase tracking-wider text-gold-400/80">
+                        Solution —{' '}
+                      </span>
                       {cs.solution}
                     </p>
                   </div>
                   <div className="flex gap-3">
                     <TrendingUp size={15} className="mt-0.5 shrink-0 text-emerald-400/80" />
                     <p className="text-sm leading-relaxed text-gray-400">
-                      <span className="font-mono text-[10px] uppercase tracking-wider text-emerald-400/70">Result — </span>
+                      <span className="font-mono text-[10px] uppercase tracking-wider text-emerald-400/70">
+                        Result —{' '}
+                      </span>
                       {cs.result}
                     </p>
                   </div>

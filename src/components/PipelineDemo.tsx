@@ -14,7 +14,11 @@ const steps: Step[] = [
   { label: 'typecheck & lint', time: '0.9s', log: 'tsc --noEmit · eslint · 0 errors' },
   { label: 'unit tests · 142 cases', time: '1.4s', log: '142/142 green · 98% coverage' },
   { label: 'build static bundle', time: '0.7s', log: 'vite build · 38.2 kB gzip' },
-  { label: 'docker build · publicstack/web:1.4.2', time: '2.1s', log: 'cache hit · 2 layers pushed' },
+  {
+    label: 'docker build · publicstack/web:1.4.2',
+    time: '2.1s',
+    log: 'cache hit · 2 layers pushed',
+  },
   { label: 'deploy → global edge', time: '0.4s', log: 'live in 2.1s · app.publicstack.in' },
 ]
 
@@ -98,7 +102,9 @@ export default function PipelineDemo() {
                     {active && <span className="animate-blink ml-1 text-gold-400">▍</span>}
                   </span>
                   {status !== 'pending' && (
-                    <span className="shrink-0 font-mono text-[11px] text-gray-500">{step.time}</span>
+                    <span className="shrink-0 font-mono text-[11px] text-gray-500">
+                      {step.time}
+                    </span>
                   )}
                 </div>
                 {status !== 'pending' && (
@@ -122,9 +128,7 @@ export default function PipelineDemo() {
           <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/5">
             <div
               className={`h-full rounded-full transition-all duration-500 ease-out ${
-                finished
-                  ? 'bg-gradient-to-r from-gold-300 via-gold-400 to-gold-600'
-                  : 'bg-gold-500'
+                finished ? 'bg-gradient-to-r from-gold-300 via-gold-400 to-gold-600' : 'bg-gold-500'
               }`}
               style={{ width: `${progress}%` }}
             />

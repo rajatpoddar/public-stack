@@ -1,0 +1,10 @@
+node_modules
+dist
+package-lock.json
+
+# Personal planning docs — keep original formatting
+BUSINESS-PLAN.md
+CLIENT-GUIDE.md
+INVOICE-TEMPLATE.md
+QUOTATION-TEMPLATE.md
+WEBSITE-IMPROVEMENTS.md

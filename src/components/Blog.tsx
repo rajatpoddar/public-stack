@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, Calendar, Clock, X } from 'lucide-react'
 import Reveal from './Reveal'
 import Eyebrow from './Eyebrow'
@@ -6,17 +6,40 @@ import { posts, type BlogPost } from '../lib/blog'
 
 export default function Blog() {
   const [active, setActive] = useState<BlogPost | null>(null)
+  const dialogRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     if (!active) return
+    const previouslyFocused = document.activeElement as HTMLElement | null
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setActive(null)
+      if (e.key === 'Escape') {
+        setActive(null)
+        return
+      }
+      if (e.key !== 'Tab') return
+      const panel = dialogRef.current
+      if (!panel) return
+      const focusables = panel.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])',
+      )
+      if (focusables.length === 0) return
+      const first = focusables[0]
+      const last = focusables[focusables.length - 1]
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault()
+        last.focus()
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault()
+        first.focus()
+      }
     }
     document.addEventListener('keydown', onKey)
     document.body.style.overflow = 'hidden'
+    dialogRef.current?.focus()
     return () => {
       document.removeEventListener('keydown', onKey)
       document.body.style.overflow = ''
+      previouslyFocused?.focus()
     }
   }, [active])
 
@@ -26,14 +49,14 @@ export default function Blog() {
         <Reveal>
           <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
             <div className="max-w-2xl">
-              <Eyebrow index="09" label="Blog" />
+              <Eyebrow index="10" label="Blog" />
               <h2 className="mt-5 text-3xl font-semibold tracking-[-0.02em] text-cream sm:text-4xl">
                 Field notes on{' '}
                 <em className="font-serif font-normal italic text-gold-300">building fast.</em>
               </h2>
               <p className="mt-4 text-base leading-relaxed text-gray-400">
-                Practical write-ups on automation, SMB software, and shipping projects — written for the
-                people who buy software, not just the people who build it.
+                Practical write-ups on automation, SMB software, and shipping projects — written for
+                the people who buy software, not just the people who build it.
               </p>
             </div>
           </div>
@@ -74,7 +97,10 @@ export default function Blog() {
                   </div>
                   <span className="inline-flex items-center gap-1 text-xs font-medium text-gold-400 transition-colors group-hover:text-gold-300">
                     Read
-                    <ArrowRight size={13} className="transition-transform duration-200 group-hover:translate-x-0.5" />
+                    <ArrowRight
+                      size={13}
+                      className="transition-transform duration-200 group-hover:translate-x-0.5"
+                    />
                   </span>
                 </div>
               </button>
@@ -90,10 +116,12 @@ export default function Blog() {
           onClick={() => setActive(null)}
           role="dialog"
           aria-modal="true"
-          aria-label={active.title}
+          aria-labelledby="blog-post-title"
         >
           <div
-            className="relative w-full max-w-2xl rounded-3xl border border-white/[0.08] bg-ink-900 p-7 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.04),0_32px_80px_rgba(0,0,0,0.6)] sm:p-10"
+            ref={dialogRef}
+            tabIndex={-1}
+            className="relative w-full max-w-2xl rounded-3xl border border-white/[0.08] bg-ink-900 p-7 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.04),0_32px_80px_rgba(0,0,0,0.6)] outline-none sm:p-10"
             onClick={(e) => e.stopPropagation()}
           >
             <button
@@ -115,7 +143,10 @@ export default function Blog() {
                 {active.readTime}
               </span>
             </div>
-            <h3 className="mt-4 text-2xl font-semibold leading-tight tracking-[-0.02em] text-cream">
+            <h3
+              id="blog-post-title"
+              className="mt-4 text-2xl font-semibold leading-tight tracking-[-0.02em] text-cream"
+            >
               {active.title}
             </h3>
             <div className="mt-3 flex flex-wrap gap-1.5">
@@ -132,7 +163,9 @@ export default function Blog() {
             <div className="mt-8 space-y-6">
               {active.body.map((section) => (
                 <div key={section.heading}>
-                  <h4 className="text-sm font-semibold tracking-tight text-gold-200">{section.heading}</h4>
+                  <h4 className="text-sm font-semibold tracking-tight text-gold-200">
+                    {section.heading}
+                  </h4>
                   <p className="mt-2 text-sm leading-relaxed text-gray-400">{section.text}</p>
                 </div>
               ))}
@@ -141,7 +174,11 @@ export default function Blog() {
             <div className="mt-10 rounded-2xl border border-gold-500/20 bg-gold-500/[0.05] p-5">
               <p className="text-sm text-gray-300">
                 Need something like this built?{' '}
-                <a href="#contact" onClick={() => setActive(null)} className="font-medium text-gold-300 underline-offset-2 hover:underline">
+                <a
+                  href="#contact"
+                  onClick={() => setActive(null)}
+                  className="font-medium text-gold-300 underline-offset-2 hover:underline"
+                >
                   Send us a brief
                 </a>{' '}
                 — we reply within 24 hours with a plan and a fixed quote.

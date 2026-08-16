@@ -83,13 +83,13 @@ If `VITE_WEB3FORMS_ACCESS_KEY` is missing, the form shows a fallback message poi
 
 ### Field → email mapping
 
-| Form field        | Sent to Web3Forms as |
-| ----------------- | -------------------- |
-| Name              | `name`               |
-| Work email        | `email` + `replyto`  |
-| Phone / WhatsApp  | `phone`              |
-| Budget            | `budget`             |
-| What are you building? | `message`        |
+| Form field             | Sent to Web3Forms as |
+| ---------------------- | -------------------- |
+| Name                   | `name`               |
+| Work email             | `email` + `replyto`  |
+| Phone / WhatsApp       | `phone`              |
+| Budget                 | `budget`             |
+| What are you building? | `message`            |
 
 ## Contact config
 

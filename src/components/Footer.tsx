@@ -11,7 +11,9 @@ export default function Footer() {
             <LogoMark size={28} />
             <div className="text-left">
               <p className="text-sm font-semibold text-cream">PublicStack</p>
-              <p className="font-mono text-[10px] text-gray-600">high-velocity engineering studio</p>
+              <p className="font-mono text-[10px] text-gray-600">
+                high-velocity engineering studio
+              </p>
             </div>
           </div>
 

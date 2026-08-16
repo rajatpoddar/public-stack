@@ -74,7 +74,9 @@ export default function Testimonials() {
                 key={r.label}
                 className="rounded-2xl border border-white/[0.07] bg-white/[0.02] px-6 py-6 text-center transition-all duration-300 hover:border-gold-500/25 hover:bg-white/[0.03]"
               >
-                <p className="font-mono text-2xl font-semibold tracking-tight text-gold-300">{r.value}</p>
+                <p className="font-mono text-2xl font-semibold tracking-tight text-gold-300">
+                  {r.value}
+                </p>
                 <p className="mt-1.5 text-xs leading-relaxed text-gray-500">{r.label}</p>
               </div>
             ))}

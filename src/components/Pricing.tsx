@@ -1,4 +1,4 @@
-import { ArrowRight, BadgeCheck } from 'lucide-react'
+import { ArrowRight, BadgeCheck, Clock } from 'lucide-react'
 import Reveal from './Reveal'
 import Eyebrow from './Eyebrow'
 
@@ -55,14 +55,14 @@ export default function Pricing() {
         <Reveal>
           <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
             <div className="max-w-2xl">
-              <Eyebrow index="07" label="Starting prices" />
+              <Eyebrow index="08" label="Starting prices" />
               <h2 className="mt-5 text-3xl font-semibold tracking-[-0.02em] text-cream sm:text-4xl">
                 Transparent prices.{' '}
                 <em className="font-serif font-normal italic text-gold-300">No surprises.</em>
               </h2>
               <p className="mt-4 max-w-xl text-base leading-relaxed text-gray-400">
-                Every project gets a fixed quote in 48 hours — scoped to your needs, not a cookie-cutter
-                package. Below are typical starting points.
+                Every project gets a fixed quote in 48 hours — scoped to your needs, not a
+                cookie-cutter package. Below are typical starting points.
               </p>
             </div>
             <a
@@ -70,7 +70,10 @@ export default function Pricing() {
               className="group inline-flex shrink-0 items-center gap-2 rounded-xl border border-gold-500/25 bg-gold-500/[0.06] px-5 py-3 text-sm font-semibold text-gold-300 transition-all duration-200 hover:border-gold-500/40 hover:bg-gold-500/[0.1] hover:text-gold-200 active:scale-[0.98]"
             >
               Get an exact quote
-              <ArrowRight size={15} className="transition-transform duration-200 group-hover:translate-x-0.5" />
+              <ArrowRight
+                size={15}
+                className="transition-transform duration-200 group-hover:translate-x-0.5"
+              />
             </a>
           </div>
         </Reveal>
@@ -94,8 +97,9 @@ export default function Pricing() {
                   </span>
                   <span className="ml-1 text-xs text-gray-500">from</span>
                 </p>
-                <p className="mt-2 font-mono text-[11px] uppercase tracking-wider text-gray-500">
-                  ⏱ {tier.time}
+                <p className="mt-2 flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-gray-500">
+                  <Clock size={12} className="text-gold-400" />
+                  {tier.time}
                 </p>
                 <p className="mt-3 text-sm leading-relaxed text-gray-400">{tier.note}</p>
               </a>
@@ -107,7 +111,10 @@ export default function Pricing() {
           <div className="mt-6 flex flex-col items-center justify-between gap-5 rounded-2xl border border-white/[0.07] bg-white/[0.02] px-6 py-5 sm:flex-row">
             <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
               {assurances.map((a) => (
-                <li key={a} className="flex items-center gap-1.5 font-mono text-[11px] text-gray-500">
+                <li
+                  key={a}
+                  className="flex items-center gap-1.5 font-mono text-[11px] text-gray-500"
+                >
                   <BadgeCheck size={13} className="text-gold-400" />
                   {a}
                 </li>

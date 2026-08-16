@@ -5,8 +5,16 @@ import Eyebrow from './Eyebrow'
 
 const nextSteps = [
   { n: '01', title: 'Review', desc: 'We read your brief within hours and reply the same day.' },
-  { n: '02', title: 'Architecture call', desc: 'A 30-minute call to scope stack, milestones, and fit.' },
-  { n: '03', title: 'Fixed quote', desc: 'Timeline and pricing locked within 48 hours. No surprises.' },
+  {
+    n: '02',
+    title: 'Architecture call',
+    desc: 'A 30-minute call to scope stack, milestones, and fit.',
+  },
+  {
+    n: '03',
+    title: 'Fixed quote',
+    desc: 'Timeline and pricing locked within 48 hours. No surprises.',
+  },
   { n: '04', title: 'Build', desc: 'Your first production build ships in days, not months.' },
 ]
 
@@ -16,7 +24,9 @@ const inputCls =
 function Field({ label, children }: { label: string; children: ReactNode }) {
   return (
     <label className="block">
-      <span className="mb-2 block font-mono text-[11px] uppercase tracking-wider text-gray-500">{label}</span>
+      <span className="mb-2 block font-mono text-[11px] uppercase tracking-wider text-gray-500">
+        {label}
+      </span>
       {children}
     </label>
   )
@@ -31,7 +41,9 @@ export default function Contact() {
   const [error, setError] = useState('')
   const [brief, setBrief] = useState({ name: '', email: '', phone: '', message: '', budget: '' })
 
-  const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+  const handleChange = (
+    e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>,
+  ) => {
     setBrief((b) => ({ ...b, [e.target.name]: e.target.value }))
   }
 
@@ -92,20 +104,22 @@ export default function Contact() {
             <div className="relative grid gap-12 lg:grid-cols-2 lg:gap-16">
               {/* Left — pitch + next steps */}
               <div>
-                <Eyebrow index="10" label="Start a project" />
+                <Eyebrow index="11" label="Start a project" />
                 <h2 className="mt-5 text-3xl font-semibold tracking-[-0.02em] text-cream sm:text-4xl">
                   Tell us what you're{' '}
                   <em className="font-serif font-normal italic text-gold-300">building.</em>
                 </h2>
                 <p className="mt-4 max-w-md text-base leading-relaxed text-gray-400">
-                  Send a brief and get a reply within 24 hours — including a proposed architecture, timeline,
-                  and fixed quote. No discovery decks, no billing-by-the-hour games.
+                  Send a brief and get a reply within 24 hours — including a proposed architecture,
+                  timeline, and fixed quote. No discovery decks, no billing-by-the-hour games.
                 </p>
 
                 <div className="mt-10 space-y-6">
                   {nextSteps.map((step) => (
                     <div key={step.n} className="flex gap-4">
-                      <span className="font-serif text-lg italic leading-none text-gold-400/90">{step.n}</span>
+                      <span className="font-serif text-lg italic leading-none text-gold-400/90">
+                        {step.n}
+                      </span>
                       <div>
                         <h3 className="text-sm font-semibold text-cream">{step.title}</h3>
                         <p className="mt-1 text-sm leading-relaxed text-gray-400">{step.desc}</p>
@@ -130,8 +144,8 @@ export default function Contact() {
                     <h3 className="mt-5 text-lg font-semibold text-cream">Brief received.</h3>
                     <p className="mt-2 max-w-xs text-sm leading-relaxed text-gray-400">
                       Thanks{brief.name ? `, ${brief.name.split(' ')[0]}` : ''}. We'll reply at{' '}
-                      <span className="font-mono text-gray-300">{brief.email || 'your inbox'}</span> within 24
-                      hours with a plan, architecture, and a fixed quote.
+                      <span className="font-mono text-gray-300">{brief.email || 'your inbox'}</span>{' '}
+                      within 24 hours with a plan, architecture, and a fixed quote.
                     </p>
                     <button
                       type="button"
@@ -238,7 +252,10 @@ export default function Contact() {
                       ) : (
                         <>
                           Send project brief
-                          <Send size={15} className="transition-transform duration-200 group-hover:translate-x-0.5" />
+                          <Send
+                            size={15}
+                            className="transition-transform duration-200 group-hover:translate-x-0.5"
+                          />
                         </>
                       )}
                     </button>

@@ -19,7 +19,7 @@ const faqs = [
   },
   {
     q: 'Will you handle hosting and deployment?',
-    a: 'Yes, we set it up and show you how to maintain it. Hosting/domain costs are billed separately (typically ₹500–2,000/month) and stay in your name. You can use any provider — we don\'t force any platform.',
+    a: "Yes, we set it up and show you how to maintain it. Hosting/domain costs are billed separately (typically ₹500–2,000/month) and stay in your name. You can use any provider — we don't force any platform.",
   },
   {
     q: 'What are the payment terms?',
@@ -31,10 +31,10 @@ const faqs = [
   },
   {
     q: 'What if I need changes after we start?',
-    a: 'Anything already in the agreed scope is included at the quoted price. New features get a separate small quote — we\'ll tell you the cost and time before building. Everything stays transparent and written down.',
+    a: "Anything already in the agreed scope is included at the quoted price. New features get a separate small quote — we'll tell you the cost and time before building. Everything stays transparent and written down.",
   },
   {
-    q: 'I\'m not technical — will that be a problem?',
+    q: "I'm not technical — will that be a problem?",
     a: 'Not at all. We talk in business terms, not jargon. You tell us the problem, we handle all technical decisions. You get a simple dashboard to track progress and approve each milestone.',
   },
 ]
@@ -48,7 +48,7 @@ export default function Faq() {
         <Reveal>
           <div className="text-center">
             <div className="flex justify-center">
-              <Eyebrow index="08" label="FAQ" />
+              <Eyebrow index="09" label="FAQ" />
             </div>
             <h2 className="mt-5 text-3xl font-semibold tracking-[-0.02em] text-cream sm:text-4xl">
               Questions clients{' '}
@@ -67,7 +67,9 @@ export default function Faq() {
               <Reveal key={faq.q} delay={i * 50}>
                 <div
                   className={`overflow-hidden rounded-2xl border transition-colors duration-300 ${
-                    isOpen ? 'border-gold-500/25 bg-white/[0.03]' : 'border-white/[0.07] bg-white/[0.02]'
+                    isOpen
+                      ? 'border-gold-500/25 bg-white/[0.03]'
+                      : 'border-white/[0.07] bg-white/[0.02]'
                   }`}
                 >
                   <button
@@ -76,7 +78,9 @@ export default function Faq() {
                     aria-expanded={isOpen}
                     className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left"
                   >
-                    <span className={`text-[15px] font-semibold tracking-tight ${isOpen ? 'text-gold-200' : 'text-cream'}`}>
+                    <span
+                      className={`text-[15px] font-semibold tracking-tight ${isOpen ? 'text-gold-200' : 'text-cream'}`}
+                    >
                       {faq.q}
                     </span>
                     <ChevronDown

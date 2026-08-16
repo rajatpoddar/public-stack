@@ -31,13 +31,13 @@ export default function Hero() {
 
           <Reveal delay={200}>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-gray-400 sm:text-lg">
-              PublicStack builds custom business software, robust web &amp; mobile apps, internal tools, and
-              backend automation pipelines — architected to enterprise standards, delivered with clean code,
-              in days not months.
+              PublicStack builds custom business software, robust web &amp; mobile apps, internal
+              tools, and backend automation pipelines — architected to enterprise standards,
+              delivered with clean code, in days not months.
             </p>
             <p className="mt-4 font-mono text-xs text-gray-500">
-              <span className="text-gold-400">Specialist in:</span> government portal automation · NREGA
-              software · exam &amp; training platforms · Indian SMB business tools
+              <span className="text-gold-400">Specialist in:</span> government portal automation ·
+              NREGA software · exam &amp; training platforms · Indian SMB business tools
             </p>
           </Reveal>
 
@@ -48,7 +48,10 @@ export default function Hero() {
                 className="group inline-flex items-center justify-center gap-2 rounded-xl bg-gold-500 px-7 py-3.5 text-sm font-semibold text-ink-950 shadow-lg shadow-gold-500/25 transition-all duration-200 hover:bg-gold-400 hover:shadow-xl hover:shadow-gold-500/40 active:scale-[0.98]"
               >
                 Start a Project
-                <ArrowRight size={16} className="transition-transform duration-200 group-hover:translate-x-0.5" />
+                <ArrowRight
+                  size={16}
+                  className="transition-transform duration-200 group-hover:translate-x-0.5"
+                />
               </a>
               <a
                 href="#stack"
@@ -63,7 +66,10 @@ export default function Hero() {
           <Reveal delay={380}>
             <div className="mt-12 flex flex-col gap-4 sm:flex-row sm:gap-0 sm:divide-x sm:divide-white/[0.06]">
               {stats.map((stat) => (
-                <div key={stat.label} className="flex items-center gap-2.5 sm:px-8 sm:first:pl-0 sm:last:pr-0">
+                <div
+                  key={stat.label}
+                  className="flex items-center gap-2.5 sm:px-8 sm:first:pl-0 sm:last:pr-0"
+                >
                   <stat.icon size={15} className="shrink-0 text-gold-400" />
                   <span className="font-mono text-sm text-gold-200">{stat.value}</span>
                   <span className="text-xs text-gray-500">{stat.label}</span>

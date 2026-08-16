@@ -8,16 +8,28 @@ const links = [
   { label: 'Stack', href: '#stack' },
   { label: 'Work', href: '#work' },
   { label: 'Case Studies', href: '#case-studies' },
+  { label: 'Process', href: '#process' },
   { label: 'Blog', href: '#blog' },
   { label: 'Contact', href: '#contact' },
 ]
 
+const linkIds = links.map((l) => l.href.slice(1))
+
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
+  const [active, setActive] = useState('')
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12)
+    const onScroll = () => {
+      setScrolled(window.scrollY > 12)
+      let current = ''
+      for (const id of linkIds) {
+        const el = document.getElementById(id)
+        if (el && el.getBoundingClientRect().top <= 96) current = id
+      }
+      setActive(current)
+    }
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
@@ -45,7 +57,9 @@ export default function Navbar() {
             <a
               key={link.href}
               href={link.href}
-              className="text-sm text-gray-400 transition-colors duration-200 hover:text-cream"
+              className={`text-sm transition-colors duration-200 ${
+                active === link.href.slice(1) ? 'text-cream' : 'text-gray-400 hover:text-cream'
+              }`}
             >
               {link.label}
             </a>
@@ -58,7 +72,10 @@ export default function Navbar() {
             className="group inline-flex items-center gap-1.5 rounded-lg bg-gold-500 px-4 py-2 text-sm font-semibold text-ink-950 shadow-lg shadow-gold-500/25 transition-all duration-200 hover:bg-gold-400 hover:shadow-gold-500/40 active:scale-[0.97]"
           >
             Start a Project
-            <ArrowRight size={14} className="transition-transform duration-200 group-hover:translate-x-0.5" />
+            <ArrowRight
+              size={14}
+              className="transition-transform duration-200 group-hover:translate-x-0.5"
+            />
           </a>
         </div>
 

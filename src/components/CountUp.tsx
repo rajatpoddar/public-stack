@@ -8,7 +8,12 @@ interface CountUpProps {
   className?: string
 }
 
-export default function CountUp({ to, suffix = '', duration = 1400, className = '' }: CountUpProps) {
+export default function CountUp({
+  to,
+  suffix = '',
+  duration = 1400,
+  className = '',
+}: CountUpProps) {
   const { ref, inView } = useInView<HTMLSpanElement>(0.4)
   const [value, setValue] = useState(0)
 

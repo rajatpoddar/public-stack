@@ -14,7 +14,16 @@ interface ServiceCardProps {
   visual: ReactNode
 }
 
-function ServiceCard({ icon: Icon, index, title, desc, tags, glow, span, visual }: ServiceCardProps) {
+function ServiceCard({
+  icon: Icon,
+  index,
+  title,
+  desc,
+  tags,
+  glow,
+  span,
+  visual,
+}: ServiceCardProps) {
   return (
     <div
       className={`group relative flex flex-col overflow-hidden rounded-2xl border border-white/[0.07] bg-white/[0.02] p-6 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.04)] transition-all duration-300 hover:-translate-y-1 hover:border-gold-500/25 hover:bg-white/[0.03] hover:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.05),0_24px_60px_rgba(0,0,0,0.5)] sm:p-7 ${span}`}
@@ -104,8 +113,8 @@ function Latency() {
         ))}
       </div>
       <p className="mt-2.5 font-mono text-[10px] text-gray-500">
-        <span className="text-gold-400">edge</span> · p95 <span className="text-gold-400">42ms</span> ·
-        zero-JS hydration
+        <span className="text-gold-400">edge</span> · p95{' '}
+        <span className="text-gold-400">42ms</span> · zero-JS hydration
       </p>
     </div>
   )
@@ -132,10 +141,18 @@ function AgentGraph() {
         <circle cx="270" cy="40" r="7" fill="#a87e33" opacity="0.95" />
       </g>
       <g className="fill-gray-500 font-mono text-[7px]">
-        <text x="30" y="50" textAnchor="middle">trigger</text>
-        <text x="100" y="56" textAnchor="middle">agent-a</text>
-        <text x="190" y="50" textAnchor="middle">agent-b</text>
-        <text x="270" y="54" textAnchor="middle">webhooks</text>
+        <text x="30" y="50" textAnchor="middle">
+          trigger
+        </text>
+        <text x="100" y="56" textAnchor="middle">
+          agent-a
+        </text>
+        <text x="190" y="50" textAnchor="middle">
+          agent-b
+        </text>
+        <text x="270" y="54" textAnchor="middle">
+          webhooks
+        </text>
       </g>
     </svg>
   )
@@ -153,8 +170,8 @@ export default function Services() {
               <em className="font-serif font-normal italic text-gold-300">Built fast.</em>
             </h2>
             <p className="mt-4 text-base leading-relaxed text-gray-400">
-              One studio for the full product surface — from the SaaS you sell to the internal systems that
-              keep it moving.
+              One studio for the full product surface — from the SaaS you sell to the internal
+              systems that keep it moving.
             </p>
           </div>
         </Reveal>

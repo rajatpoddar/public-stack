@@ -47,7 +47,9 @@ function Timeline() {
     >
       <div className="flex items-center justify-between">
         <h3 className="text-sm font-semibold text-cream">Delivery timeline</h3>
-        <span className="font-mono text-[10px] uppercase tracking-widest text-gray-500">same bar, faster</span>
+        <span className="font-mono text-[10px] uppercase tracking-widest text-gray-500">
+          same bar, faster
+        </span>
       </div>
       <div className="mt-6 space-y-7">
         <div>
@@ -67,7 +69,10 @@ function Timeline() {
           <div className="mt-2.5 h-2 overflow-hidden rounded-full bg-white/5">
             <div
               className="h-full rounded-full bg-gradient-to-r from-gold-300 via-gold-400 to-gold-600"
-              style={{ width: inView ? '24%' : '0%', transition: 'width 1.4s cubic-bezier(0.22,1,0.36,1) 0.15s' }}
+              style={{
+                width: inView ? '24%' : '0%',
+                transition: 'width 1.4s cubic-bezier(0.22,1,0.36,1) 0.15s',
+              }}
             />
           </div>
         </div>
@@ -116,9 +121,9 @@ export default function VelocityEngine() {
                 <em className="font-serif font-normal italic text-gold-300">compromise.</em>
               </h2>
               <p className="mt-4 text-base leading-relaxed text-gray-400">
-                Agencies stretch weeks into months. We compress them with engineering discipline — modular
-                architecture, strict type-safety, and security baked in from the first commit, not bolted on
-                at the end.
+                Agencies stretch weeks into months. We compress them with engineering discipline —
+                modular architecture, strict type-safety, and security baked in from the first
+                commit, not bolted on at the end.
               </p>
             </Reveal>
 

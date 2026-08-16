@@ -40,8 +40,8 @@ export default function Privacy() {
             PublicStack · publicstack.in · Last updated: 15 Aug 2026
           </p>
           <p className="mt-6 text-sm leading-relaxed text-gray-400">
-            We collect as little as possible and use it only to serve you. This page explains what that
-            means in plain language.
+            We collect as little as possible and use it only to serve you. This page explains what
+            that means in plain language.
           </p>
         </Reveal>
 

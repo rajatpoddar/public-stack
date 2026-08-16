@@ -58,8 +58,8 @@ export default function Work() {
               </h2>
             </div>
             <p className="max-w-sm text-sm leading-relaxed text-gray-400">
-              A slice of the automation and product engineering behind PublicStack — published open-source
-              under{' '}
+              A slice of the automation and product engineering behind PublicStack — published
+              open-source under{' '}
               <a
                 href="https://github.com/rajatpoddar"
                 target="_blank"
@@ -75,10 +75,11 @@ export default function Work() {
 
         <div className="mt-12 grid gap-4 sm:gap-5 md:grid-cols-2">
           {projects.map((project, i) => (
-            <Reveal key={project.repo} delay={i * 90}>                <a
-                  href={project.href ?? `https://github.com/rajatpoddar/${project.repo}`}
-                  target="_blank"
-                  rel="noreferrer"
+            <Reveal key={project.repo} delay={i * 90}>
+              <a
+                href={project.href ?? `https://github.com/rajatpoddar/${project.repo}`}
+                target="_blank"
+                rel="noreferrer"
                 className="group flex h-full flex-col rounded-2xl border border-white/[0.07] bg-white/[0.02] p-6 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.04)] transition-all duration-300 hover:-translate-y-1 hover:border-gold-500/25 hover:bg-white/[0.03] hover:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.05),0_24px_60px_rgba(0,0,0,0.5)] sm:p-7"
               >
                 <div className="flex items-center justify-between">
@@ -102,7 +103,10 @@ export default function Work() {
                   <span className="flex items-center gap-2 font-mono text-[11px] text-gray-400">
                     <span
                       className="h-1.5 w-1.5 rounded-full"
-                      style={{ backgroundColor: project.color, boxShadow: `0 0 8px ${project.color}55` }}
+                      style={{
+                        backgroundColor: project.color,
+                        boxShadow: `0 0 8px ${project.color}55`,
+                      }}
                     />
                     {project.lang}
                   </span>
@@ -127,7 +131,10 @@ export default function Work() {
               className="group inline-flex items-center gap-1.5 text-sm font-medium text-gold-400 transition-colors hover:text-gold-300"
             >
               View all on GitHub
-              <ArrowRight size={14} className="transition-transform duration-200 group-hover:translate-x-0.5" />
+              <ArrowRight
+                size={14}
+                className="transition-transform duration-200 group-hover:translate-x-0.5"
+              />
             </a>
           </div>
         </Reveal>
